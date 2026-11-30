@@ -19,10 +19,11 @@
       '<div id="qb-hdr"><span>KIG // Direct Inquiry</span>' +
       '<button id="qb-close" type="button" aria-label="Close">&#x2715;</button></div>' +
       '<div id="qb-body">' +
-      '<p class="qb-lede">Only email and message required. A member of our team responds personally within 24 hours.</p>' +
+      '<p class="qb-lede">Name, organization, email and message required. A member of our team responds personally within 24 hours.</p>' +
       '<form id="qb-form">' +
       '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
-      '<label>Name (optional)<input type="text" name="name" autocomplete="name"></label>' +
+      '<label>Name (required)<input type="text" name="name" autocomplete="name" required></label>' +
+      '<label>Organization (required)<input type="text" name="organization" autocomplete="organization" required></label>' +
       '<label>Email (required)<input type="email" name="email" autocomplete="email" required></label>' +
       '<label>What do you need? (required)<textarea name="need" placeholder="A few lines are enough. Keep sensitive details for a direct conversation." required></textarea></label>' +
       '<button type="submit">Send &rarr;</button>' +
@@ -64,6 +65,7 @@
       var data = {
         _subject: 'KIG Direct Inquiry — ' + location.pathname,
         name: form.elements.namedItem('name').value,
+        organization: form.elements.namedItem('organization').value,
         email: form.elements.namedItem('email').value,
         _replyto: form.elements.namedItem('email').value,
         inquiry_type: window.KIGIntake ? KIGIntake.context() : 'General Inquiry',
