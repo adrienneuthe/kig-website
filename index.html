@@ -2360,6 +2360,7 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
     <div class="reveal d2">
       <form class="cta-form kig-intake-form" id="kig-contact-form" action="https://formspree.io/f/mykbaegd" method="POST" data-request-type="Message">
  <input type="hidden" name="_subject" id="kig-form-subject" value="KIG Website Inquiry"><input type="hidden" name="_referral" id="kig-form-referral" value="false"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+ <div class="kig-intake-row"><label>Name <span>(required)</span><input name="name" autocomplete="name" required></label><label>Organization <span>(required)</span><input name="organization" autocomplete="organization" required></label></div>
  <label>Email <span>(required)</span><input name="email" type="email" autocomplete="email" required></label>
  <label>What do you need? <span>(required)</span><textarea name="message" required aria-describedby="kig-message-help" placeholder="Tell us the question, concern, or situation. A few lines are enough."></textarea></label>
  <p class="kig-form-help" id="kig-message-help">Keep this first message high-level. Please do not include sensitive personal information or operational details.</p>
@@ -2375,7 +2376,6 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
           <option value="Tactical / Field Support" >Tactical / Field Support</option>
           <option value="General Inquiry" selected>Not sure yet / General Inquiry</option>
         </select></label>
- <div class="kig-intake-row"><label>Name <span>(optional)</span><input name="name" autocomplete="name"></label><label>Organization <span>(optional)</span><input name="organization" autocomplete="organization"></label></div>
  
  <button type="submit">Send Message →</button>
  <p id="kig-form-note" class="kig-form-note" role="status">Someone on our team responds personally within 24 hours.</p>

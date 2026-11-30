@@ -9,12 +9,12 @@
   function escape(text) { return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   mount.className = 'kig-bf kig-conversion';
   mount.innerHTML = '<h2>TELL US WHAT <em>YOU NEED.</em></h2>' +
-    '<p class="kig-bf-sub">A question, an active concern, or a project to scope. Start with a few lines. Only your email and message are required.</p>' +
+    '<p class="kig-bf-sub">A question, an active concern, or a project to scope. Start with a few lines. Name, organization, email and message are required.</p>' +
     '<form class="kig-bf-form" id="kig-bf-form" action="https://formspree.io/f/mykbaegd" method="POST">' +
     '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
     '<label>Email (required)<input type="email" name="email" autocomplete="email" required></label>' +
     '<label>What do you need? (required)<textarea name="message" placeholder="A few lines are enough. Keep sensitive details for a direct conversation." required></textarea></label>' +
-    '<div class="kig-bf-row"><label>Name (optional)<input name="name" autocomplete="name"></label><label>Organization (optional)<input name="organization" autocomplete="organization"></label></div>' +
+    '<div class="kig-bf-row"><label>Name (required)<input name="name" autocomplete="name" required></label><label>Organization (required)<input name="organization" autocomplete="organization" required></label></div>' +
     '<label>Type of inquiry (optional)<select name="inquiry_type">' + options.map(function (item) { return '<option value="' + escape(item) + '"' + (inquiry === item ? ' selected' : '') + '>' + escape(item === 'General Inquiry' ? 'Not sure yet / General Inquiry' : item) + '</option>'; }).join('') + '</select></label>' +
     '<button type="submit">Send Message &rarr;</button><p class="kig-bf-note" role="status"></p>' +
     '<p class="kig-bf-privacy">Confidential. See our <a href="/privacy">Privacy Policy</a>.</p></form>' +
