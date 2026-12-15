@@ -117,7 +117,7 @@ test('Homepage responsive rules are parsed before body to avoid first-paint layo
 
 test('Homepage font faces are discoverable without a blocking external CSS request',async()=>{
  const head=(await (await fetch(base+'/')).text()).split('</head>')[0];
- assert.match(head,/<link rel="preload" href="\/fonts\/space-grotesk-latin\.woff2" as="font" type="font\/woff2" crossorigin>/);
+ assert.match(head,/<link rel="preload" href="\/fonts\/inter-latin\.woff2" as="font" type="font\/woff2" crossorigin>/);
  assert.match(head,/<link rel="stylesheet" href="\/typography\.css">/);
  assert.doesNotMatch(head,/<link[^>]*fonts\.googleapis\.com/);
  assert.match(head,/font-family: 'IBM Plex Mono'/);

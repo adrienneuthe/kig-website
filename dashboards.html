@@ -723,13 +723,13 @@ body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
   <!-- Terminal Header Bar -->
   <div style="background:#141414;border:1px solid rgba(255,255,255,0.08);border-bottom:none;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;">
     <div style="display:flex;align-items:center;gap:16px;">
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;color:#B52B43;">KIG // GLOBAL INTELLIGENCE TERMINAL</span>
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:#3D3D3D;">|</span>
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.1em;color:#505050;">KIG SYSTEM ACTIVE</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.18em;color:var(--type-accent);">KIG // GLOBAL INTELLIGENCE TERMINAL</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--type-secondary);">|</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.1em;color:var(--type-secondary);">KIG SYSTEM ACTIVE</span>
     </div>
     <div style="display:flex;align-items:center;gap:16px;">
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:#505050;" id="kig-terminal-ts"></span>
-      <div style="display:flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;color:#2F6B4A;"><div class="pulse"></div>DEMO</div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--type-secondary);" id="kig-terminal-ts"></span>
+      <div style="display:flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;color:#79b88f;"><div class="pulse"></div>DEMO</div>
     </div>
   </div>
   <script>
@@ -766,40 +766,40 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
   <div class="kig-ticker-wrap" style="background:#141414;border:1px solid rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.04);border-bottom:none;padding:6px 0;display:flex;gap:0;overflow:hidden;">
     <div class="kig-ticker-track" style="display:flex;align-items:center;gap:24px;font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.1em;white-space:nowrap;flex-wrap:nowrap;width:max-content;animation:kigTickerScroll 38s linear infinite;">
       <span class="kig-ticker-set" style="display:flex;align-items:center;gap:24px;padding-left:16px;">
-      <span style="color:#B52B43;margin-right:8px;">&#9632; SIGNALS</span>
-      <span style="color:#C8D8E4;">CONFLICT <span style="color:#B52B43;">HIGH ▲</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">NARRATIVE <span style="color:#B52B43;">ELEVATED</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">ELECTORAL <span style="color:#5E7F96;">ACTIVE</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">CYBER <span style="color:#5E7F96;">MONITOR</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">THEATERS <span style="color:#B52B43;">5 ACTIVE</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">SOURCES <span style="color:#2F6B4A;">14 CONNECTED</span></span>
-      <span style="color:#3D3D3D;">|</span>
+      <span style="color:var(--type-accent);margin-right:8px;">&#9632; SIGNALS</span>
+      <span style="color:#C8D8E4;">CONFLICT <span style="color:var(--type-accent);">HIGH ▲</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">NARRATIVE <span style="color:var(--type-accent);">ELEVATED</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">ELECTORAL <span style="color:var(--type-secondary);">ACTIVE</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">CYBER <span style="color:var(--type-secondary);">MONITOR</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">THEATERS <span style="color:var(--type-accent);">5 ACTIVE</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">SOURCES <span style="color:#79b88f;">14 CONNECTED</span></span>
+      <span style="color:var(--type-secondary);">|</span>
       <span style="color:#C8D8E4;">LANGUAGES <span style="color:#C8D8E4;">25+</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">RISK INDEX <span style="color:#B52B43;">58 ELEVATED</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">RISK INDEX <span style="color:var(--type-accent);">58 ELEVATED</span></span>
       </span>
       <span class="kig-ticker-set" aria-hidden="true" style="display:flex;align-items:center;gap:24px;padding-left:16px;">
-      <span style="color:#B52B43;margin-right:8px;">&#9632; SIGNALS</span>
-      <span style="color:#C8D8E4;">CONFLICT <span style="color:#B52B43;">HIGH ▲</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">NARRATIVE <span style="color:#B52B43;">ELEVATED</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">ELECTORAL <span style="color:#5E7F96;">ACTIVE</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">CYBER <span style="color:#5E7F96;">MONITOR</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">THEATERS <span style="color:#B52B43;">5 ACTIVE</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">SOURCES <span style="color:#2F6B4A;">14 CONNECTED</span></span>
-      <span style="color:#3D3D3D;">|</span>
+      <span style="color:var(--type-accent);margin-right:8px;">&#9632; SIGNALS</span>
+      <span style="color:#C8D8E4;">CONFLICT <span style="color:var(--type-accent);">HIGH ▲</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">NARRATIVE <span style="color:var(--type-accent);">ELEVATED</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">ELECTORAL <span style="color:var(--type-secondary);">ACTIVE</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">CYBER <span style="color:var(--type-secondary);">MONITOR</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">THEATERS <span style="color:var(--type-accent);">5 ACTIVE</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">SOURCES <span style="color:#79b88f;">14 CONNECTED</span></span>
+      <span style="color:var(--type-secondary);">|</span>
       <span style="color:#C8D8E4;">LANGUAGES <span style="color:#C8D8E4;">25+</span></span>
-      <span style="color:#3D3D3D;">|</span>
-      <span style="color:#C8D8E4;">RISK INDEX <span style="color:#B52B43;">58 ELEVATED</span></span>
+      <span style="color:var(--type-secondary);">|</span>
+      <span style="color:#C8D8E4;">RISK INDEX <span style="color:var(--type-accent);">58 ELEVATED</span></span>
       </span>
     </div>
   </div>
@@ -815,7 +815,7 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
     <div class="kig-watch-panel" style="background:#141414;">
       <div style="border-top:2px solid #B52B43;padding:10px 16px;background:#141414;display:flex;justify-content:space-between;align-items:center;">
         <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:#C8D8E4;">REGIONAL STABILITY INDEX</span>
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:#B52B43;letter-spacing:.1em;" id="kig-defcon">ELEVATED</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--type-accent);letter-spacing:.1em;" id="kig-defcon">ELEVATED</span>
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:8px;" id="kig-instability">
         <!-- populated by JS -->
@@ -826,7 +826,7 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
     <div class="kig-watch-panel" style="background:#141414;display:flex;flex-direction:column;border-left:1px solid rgba(255,255,255,0.06);border-right:1px solid rgba(255,255,255,0.06);">
       <div style="border-top:2px solid #2F6B4A;padding:10px 16px;background:#141414;display:flex;justify-content:space-between;align-items:center;">
         <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:#C8D8E4;">SIGNAL FEED</span>
-        <span style="color:#2F6B4A;display:flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:7.5px;"><div class="pulse"></div><span id="kig-feed-count">0</span> SIGNALS</span>
+        <span style="color:#79b88f;display:flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:7.5px;"><div class="pulse"></div><span id="kig-feed-count">0</span> SIGNALS</span>
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:5px;flex:1;overflow-y:auto;max-height:380px;" id="kig-feed">
         <!-- populated by JS -->
@@ -837,7 +837,7 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
     <div class="kig-watch-panel" style="background:#141414;">
       <div style="border-top:2px solid #5E7F96;padding:10px 16px;background:#141414;display:flex;justify-content:space-between;align-items:center;">
         <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:#C8D8E4;">KIG RISK INDEX</span>
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:#5E7F96;">SAMPLE</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--type-secondary);">SAMPLE</span>
       </div>
       <div style="padding:16px;">
       <!-- Big risk dial -->
@@ -860,10 +860,10 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
           <text x="80" y="68" font-family="Space Grotesk,system-ui,sans-serif" font-size="26" font-weight="800" fill="#E8F0F8" text-anchor="middle" id="kig-risk-score">58</text>
           <text x="80" y="78" font-family="IBM Plex Mono,monospace" font-size="6" fill="#9AABB8" text-anchor="middle">GLOBAL RISK INDEX</text>
         </svg>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;color:#B52B43;margin-top:4px;" id="kig-risk-label">ELEVATED</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--type-accent);margin-top:4px;" id="kig-risk-label">ELEVATED</div>
       </div>
       <!-- Active theaters -->
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#505050;margin-bottom:8px;margin-top:4px;">ACTIVE THEATERS</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--type-secondary);margin-bottom:8px;margin-top:4px;">ACTIVE THEATERS</div>
       <div style="display:flex;flex-direction:column;gap:4px;" id="kig-theaters">
         <!-- populated by JS -->
       </div>
@@ -896,7 +896,7 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
           <!-- populated by JS -->
         </div>
         <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:12px;">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#505050;margin-bottom:8px;">ANALYST ASSESSMENT</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--type-secondary);margin-bottom:8px;">ANALYST ASSESSMENT</div>
           <div style="font-size:11.5px;color:#C8D8E4;line-height:1.7;font-family:var(--type-copy);" id="kig-posture">Analyzing cross-theater signals...</div>
         </div>
       </div>
@@ -906,7 +906,7 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
   <!-- CTA -->
   <div class="reveal mon-cta-row" style="margin-top:1px;padding:24px 28px;background:rgba(181,43,67,0.05);border:1px solid rgba(181,43,67,0.18);border-top:2px solid rgba(181,43,67,0.4);display:flex;align-items:center;justify-content:space-between;gap:24px;">
     <div>
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:#B52B43;margin-bottom:6px;">// REPRESENTATIVE SAMPLE ONLY</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--type-accent);margin-bottom:6px;">// REPRESENTATIVE SAMPLE ONLY</div>
       <div style="font-family:var(--type-display);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#E8F0F8;">We build this for your environment — your threats, your regions, your sources.</div>
     </div>
     <a href="/contact?inquiry=dashboard" class="btn-primary mon-cta" style="flex-shrink:0;">Start a Project →</a>

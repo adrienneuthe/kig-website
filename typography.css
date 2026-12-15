@@ -23,4 +23,61 @@
 :root {
   --type-display: 'Space Grotesk', system-ui, sans-serif;
   --type-copy: Inter, system-ui, sans-serif;
+  /* A lighter burgundy tint for text. Keep the original burgundy for fills. */
+  --type-accent: #e5788a;
+  --type-secondary: #c8d8e4;
+  --type-caption: 12px;
 }
+
+/* Reader-facing labels and controls, separate from the compact terminal mockups. */
+html :is(.eyebrow, .hero-meta, .team-tag, .team-title, .about-group-eyebrow,
+         .pillar-callout, .post-date, .post-link, .sub-kicker, .sub-note,
+         .kig-footer-note, .kig-bf-privacy, .kig-form-privacy, .kig-conversion-eyebrow,
+         .related-links > p, .kig-further-reading > p, .kig-press > span,
+         .kig-hero-trustbar > span, .dash-process-step > span, .nav-back) {
+  font-size: var(--type-caption);
+  line-height: 1.55;
+  letter-spacing: .08em;
+}
+html :is(.hero-meta, .related-links > p) { color: var(--type-secondary); }
+html :is(.eyebrow, .team-tag, .team-title, .about-group-eyebrow, .pillar-callout,
+         .pillar-dash-link, .sub-kicker, .kig-conversion-eyebrow, .tac-tag,
+         .dash-process-step > span),
+html :is(h1, h2.headline) > em,
+html :is(.cta-block, .specialist-capability-card, .svc-desc) > a,
+html .related-insights .pillar-link-card .plc-arrow,
+html .kig-bf :is(.kig-bf-proposal, .kig-bf-email a, .kig-bf-privacy a),
+html .kig-form-privacy a {
+  color: var(--type-accent);
+}
+html :is(.nav-links, .kig-site-links) a:not(.nav-cta),
+html :is(.btn-primary, .btn-outline, .btn-white, .kig-nav-cta, .err-links a),
+html :is(.cta-block, .specialist-capability-card, .svc-desc) > a,
+html :is(.archive-tools, .sub-card) label,
+html :is(.sub-card, .article-newsletter) button,
+html .insights-filters .insights-filter-chip,
+html :is(.kig-csi, .kig-ann) > span,
+html .article-newsletter form + p {
+  font-size: var(--type-caption);
+}
+/* These two templates set their fine print inline; the minimum wins without changing structure. */
+html :is(.kig-csi, .kig-ann) > span,
+html .article-newsletter :is(button, form + p),
+html .kig-further-reading > p { font-size: var(--type-caption) !important; }
+html :is(.svc-desc, .rel-desc) { font-size: 13px; line-height: 1.6; }
+html .pillar-dash-link { font-size: 13px; }
+html article :is(td, th) { font-size: 13px; }
+html body article th { color: var(--type-accent); }
+html article p > a:not([class]) { text-underline-offset: .16em; }
+html article p > a:not([class]):not([style]) { color: var(--type-accent); text-decoration: underline; }
+html :is(input, textarea)::placeholder { color: #a9b8c4; opacity: 1; }
+
+/* Shared consent notice, team metadata, and service cross-links override legacy local rules. */
+html body .team-grid .team-tag,
+html body .team-grid .team-title,
+html body .svc-desc a,
+html body .pillar-link-card .plc-arrow,
+html body .ps-item .ps-num,
+html body .ti .sev-h { color: var(--type-accent); }
+html body .team-grid :is(.team-tag, .team-title),
+html body .tac-left .tac-tag { font-size: var(--type-caption); }
