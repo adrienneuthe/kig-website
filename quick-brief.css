@@ -9,8 +9,8 @@
 #qb-close{background:none;border:none;color:#909090;font-size:15px;line-height:1;cursor:pointer;padding:4px}
 #qb-close:hover{color:#E8F0F8}
 #qb-body{padding:18px}
-#qb-body p.qb-lede{font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.7;color:#C8D8E4;margin:0 0 14px}
-#qb-form input,#qb-form textarea{box-sizing:border-box;width:100%;padding:12px;margin-bottom:10px;background:#2C2C2C;border:1px solid #555;color:#E8F0F8;font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.5}
+#qb-body p.qb-lede{font-family:var(--type-copy);font-size:13px;line-height:1.7;color:#C8D8E4;margin:0 0 14px}
+#qb-form input,#qb-form textarea{box-sizing:border-box;width:100%;padding:12px;margin-bottom:10px;background:#2C2C2C;border:1px solid #555;color:#E8F0F8;font-family:var(--type-copy);font-size:14px;line-height:1.5}
 #qb-form textarea{min-height:84px;resize:vertical}
 #qb-form input:focus,#qb-form textarea:focus{outline:none;border-color:#C8D8E4}
 #qb-form input::placeholder,#qb-form textarea::placeholder{color:#909090}
@@ -21,8 +21,8 @@
 #qb-privacy a{color:#909090}
 #qb-done{display:none;padding:22px 18px}
 #qb-done.on{display:block}
-#qb-done h4{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:22px;font-weight:800;text-transform:uppercase;color:#FFFFFF;margin:0 0 8px}
-#qb-done p{font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.7;color:#C8D8E4;margin:0}
+#qb-done h4{font-family:var(--type-display);font-size:22px;font-weight:800;text-transform:uppercase;color:#FFFFFF;margin:0 0 8px}
+#qb-done p{font-family:var(--type-copy);font-size:13px;line-height:1.7;color:#C8D8E4;margin:0}
 @media(max-width:600px){
   #qb-btn{right:12px;bottom:12px;padding:12px 16px;font-size:9px}
   #qb-panel{right:8px;left:8px;bottom:70px;width:auto;max-height:78vh;overflow-y:auto}

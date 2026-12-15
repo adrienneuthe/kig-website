@@ -116,7 +116,19 @@ test('Homepage responsive rules are parsed before body to avoid first-paint layo
 });
 
 test('Homepage font faces are discoverable without a blocking external CSS request',async()=>{
- const html=await (await fetch(base+'/')).text();const head=html.split('</head>')[0];assert.match(head,/<style id="kig-font-faces">/);assert.match(head,/font-family: 'Barlow Condensed'/);assert.match(head,/font-family: 'IBM Plex Sans'/);assert.match(head,/font-family: 'IBM Plex Mono'/);assert.doesNotMatch(head,/<link[^>]*fonts\.googleapis\.com/);assert.match(head,/rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin/);
+ const head=(await (await fetch(base+'/')).text()).split('</head>')[0];
+ assert.match(head,/<link rel="preload" href="\/fonts\/space-grotesk-latin\.woff2" as="font" type="font\/woff2" crossorigin>/);
+ assert.match(head,/<link rel="stylesheet" href="\/typography\.css">/);
+ assert.doesNotMatch(head,/<link[^>]*fonts\.googleapis\.com/);
+ assert.match(head,/font-family: 'IBM Plex Mono'/);
+ const css=(await (await fetch(base+'/typography.css')).text());
+ assert.match(css,/font-family: 'Space Grotesk'/);
+ assert.match(css,/font-family: Inter/);
+ for (const file of ['space-grotesk-latin','inter-latin']) {
+   const font=await fetch(`${base}/fonts/${file}.woff2`);
+   assert.equal(font.status,200);
+   assert.equal(Buffer.from(await font.arrayBuffer()).subarray(0,4).toString(),'wOF2');
+ }
 });
 
 test('Newsletter waits for the actual provider result instead of timed success',async()=>{

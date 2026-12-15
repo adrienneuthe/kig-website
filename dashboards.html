@@ -16,7 +16,8 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/typography.css">
 <link rel="stylesheet" href="/kig-base.css">
 <link rel="stylesheet" href="/site-polish.css">
 <link rel="stylesheet" href="/navigation.css">
@@ -50,9 +51,9 @@
   ─ Green-sig:   #2F6B4A  "active / confirmed" signals only
 
   FONTS:
-  ─ Playfair Display  - editorial serif. Authority without aggression.
+  ─ Space Grotesk     - display and headings.
   ─ IBM Plex Mono     - technical data layer. Precise. Trusted.
-  ─ IBM Plex Sans     - body copy. Clean. Readable.
+  ─ Inter             - body copy and forms.
 */
 :root{
   --ch:    #1A1A1A;
@@ -74,10 +75,10 @@
   --green: #2F6B4A;
   --border:rgba(255,255,255,0.06);
   --border2:rgba(255,255,255,0.1);
-  --serif:'Playfair Display',Georgia,serif;
-  --cond: 'Barlow Condensed','Arial Narrow',sans-serif;
+  --serif:var(--type-display);
+  --cond: var(--type-display);
   --mono: 'IBM Plex Mono',monospace;
-  --sans: 'IBM Plex Sans',sans-serif;
+  --sans: var(--type-copy);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:hidden;scroll-behavior:smooth}
@@ -856,7 +857,7 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
           <text x="68" y="18" font-family="IBM Plex Mono,monospace" font-size="7" fill="#9AABB8">MED</text>
           <text x="130" y="96" font-family="IBM Plex Mono,monospace" font-size="7" fill="#9AABB8">CRIT</text>
           <!-- score -->
-          <text x="80" y="68" font-family="Barlow Condensed,sans-serif" font-size="26" font-weight="800" fill="#E8F0F8" text-anchor="middle" id="kig-risk-score">58</text>
+          <text x="80" y="68" font-family="Space Grotesk,system-ui,sans-serif" font-size="26" font-weight="800" fill="#E8F0F8" text-anchor="middle" id="kig-risk-score">58</text>
           <text x="80" y="78" font-family="IBM Plex Mono,monospace" font-size="6" fill="#9AABB8" text-anchor="middle">GLOBAL RISK INDEX</text>
         </svg>
         <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;color:#B52B43;margin-top:4px;" id="kig-risk-label">ELEVATED</div>
@@ -896,7 +897,7 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
         </div>
         <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:12px;">
           <div style="font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#505050;margin-bottom:8px;">ANALYST ASSESSMENT</div>
-          <div style="font-size:11.5px;color:#C8D8E4;line-height:1.7;font-family:'IBM Plex Sans',sans-serif;" id="kig-posture">Analyzing cross-theater signals...</div>
+          <div style="font-size:11.5px;color:#C8D8E4;line-height:1.7;font-family:var(--type-copy);" id="kig-posture">Analyzing cross-theater signals...</div>
         </div>
       </div>
     </div>
@@ -906,7 +907,7 @@ var rect=m.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return
   <div class="reveal mon-cta-row" style="margin-top:1px;padding:24px 28px;background:rgba(181,43,67,0.05);border:1px solid rgba(181,43,67,0.18);border-top:2px solid rgba(181,43,67,0.4);display:flex;align-items:center;justify-content:space-between;gap:24px;">
     <div>
       <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:#B52B43;margin-bottom:6px;">// REPRESENTATIVE SAMPLE ONLY</div>
-      <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#E8F0F8;">We build this for your environment — your threats, your regions, your sources.</div>
+      <div style="font-family:var(--type-display);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#E8F0F8;">We build this for your environment — your threats, your regions, your sources.</div>
     </div>
     <a href="/contact?inquiry=dashboard" class="btn-primary mon-cta" style="flex-shrink:0;">Start a Project →</a>
   </div>
