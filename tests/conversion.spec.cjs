@@ -152,7 +152,8 @@ test('Optional tracking choice stays off by default and preview never loads diff
  const p=await page('/contact');let requests=0;
  await p.route('https://diffuser-cdn.app-us1.com/**',route=>{requests++;return route.abort()});
  const prefs=p.locator('#visitor-tracking-preferences');
- assert.match(await prefs.innerText(),/Visitor tracking is off/);
+ assert.match(await prefs.textContent(),/Visitor tracking is off/);
+ await prefs.locator('summary').click();
  await prefs.getByRole('button',{name:'Allow visitor tracking',exact:true}).click();
  await prefs.locator('summary').click();
  assert.match(await prefs.innerText(),/Visitor tracking is allowed/);

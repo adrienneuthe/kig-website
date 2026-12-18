@@ -285,3 +285,68 @@ body > .hero:has(.hero-l) .hero-ov {
   .kig-service #work { gap: 14px; }
   .kig-service h1 { font-size: clamp(34px,9vw,54px); }
 }
+
+/* One reading grid for core pages. Article prose retains its narrower measure. */
+:root {
+  --kig-gutter: clamp(20px, 4vw, 48px);
+  --kig-content-width: min(1100px, calc(100% - 2 * var(--kig-gutter)));
+  --kig-reading-edge: max(var(--kig-gutter), calc((100% - 1100px) / 2));
+  --kig-section-pad: clamp(34px, 5vw, 72px);
+  --kig-section-head: clamp(27px, 3.8vw, 48px);
+}
+.kig-site-wrap { width: var(--kig-content-width); margin-inline: auto; }
+.insights-page :is(.about-hero,.dash-hero,.kig-not-found),
+.insights-page main > .hero, .insights-page main.kig-intake-main {
+  padding-inline: var(--kig-reading-edge);
+}
+.insights-page main.kig-intake-main .kig-intake-heading { padding-inline: 0; }
+.insights-page .kig-not-found { align-items: flex-start; text-align: left; min-height: 0; }
+.kig-not-found :is(h1,p) { margin-inline: 0; }
+.kig-not-found :is(.err-actions,.err-links) { justify-content: flex-start; }
+.kig-not-found a { display: inline-flex; align-items: center; min-height: 44px; }
+.kig-service-wrap,.kig-more-services { width: var(--kig-content-width); margin-inline: auto; }
+.kig-more-services.pillar-section { border-bottom: 0; padding: 0 0 var(--kig-section-pad); }
+.kig-service .kig-service-section { padding-block: var(--kig-section-pad); }
+.kig-service h2 { font-size: var(--kig-section-head); }
+.kig-service h1 { font-size: clamp(34px,6vw,68px); }
+.kig-service-jumps { padding-inline: 0; }
+.kig-service .kig-service-hero { padding-block: clamp(32px, 6.5vw, 84px); }
+.kig-text-action {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  color: var(--type-accent); font: 650 15px/1.45 var(--type-copy);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.kig-text-action:hover { color: #e8f0f8; }
+.kig-text-action:focus-visible { outline: 2px solid var(--type-accent); outline-offset: 4px; }
+.dash-sample-link { margin-inline: 16px 0; vertical-align: middle; }
+.home-section { padding-block: var(--kig-section-pad); border-bottom: 1px solid #3d3d3d; }
+.home-section .headline { font-size: var(--kig-section-head); margin: 0 0 20px; }
+.home-service-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.home-service { display: flex; flex-direction: column; align-items: flex-start; padding: 20px 28px 18px 0; border-top: 1px solid #3d3d3d; }
+.home-service:nth-child(even) { padding-inline: 28px 0; border-left: 1px solid #3d3d3d; }
+.home-service h3 { color: #e8f0f8; font: 700 clamp(20px,2.5vw,27px)/1.15 var(--type-display); margin-bottom: 8px; }
+.home-service p { color: var(--type-secondary); font: 400 16px/1.65 var(--type-copy); max-width: 47ch; margin-bottom: 8px; }
+.home-service .kig-text-action { margin-top: auto; }
+.home-specialist { border-top: 1px solid #3d3d3d; padding-top: 18px; }
+.home-systems { background: #222; }
+
+.kig-footer { padding: 24px var(--kig-reading-edge) !important; }
+.kig-footer-top { gap: 6px 20px; }
+.kig-footer .kig-footer-logo { width: 140px !important; height: 38px !important; }
+.kig-footer .kig-footer-links { min-width: 0; gap: 0 14px; }
+.kig-footer .kig-footer-links > a { font: 500 14px/1.4 var(--type-copy); }
+.kig-footer .kig-social-links { margin-left: 0; gap: 0; }
+.kig-footer .kig-social-icon { width: 44px; height: 44px; }
+.kig-footer .kig-footer-note { text-align: left; margin-top: 12px; }
+.kig-footer .kig-csi img,.kig-footer .kig-ann img { display: block; }
+.kig-footer .kig-press { gap: 0 14px; margin-top: 8px; padding-top: 8px; }
+@media (max-width: 640px) {
+  .home-service-grid { grid-template-columns: 1fr; }
+  .home-service:nth-child(n) { padding-inline: 0; border-left: 0; }
+  .dash-sample-link { display: flex; margin-inline: 0; width: fit-content; }
+  .kig-service .kig-service-hero { padding-block: 32px; }
+  .kig-service .kig-output-grid { gap: 14px; margin-top: 12px; }
+  .kig-work-item { padding-block: 15px; }
+}
+body > .hero:has(.hero-l) .hero-panel { justify-content: center; background: rgb(26 26 26 / .72); }
+body > .hero:has(.hero-l) .panel-metrics { border-top: 1px solid #3d3d3d; }

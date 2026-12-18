@@ -518,7 +518,7 @@ section{padding:80px 48px}.inner{max-width:1160px;margin:0 auto}@media(max-width
 .tac-left{flex:1}
 .tac-tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--crim);margin-bottom:12px;font-weight:800}
 .tac-h{font-family:var(--cond);font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--cream);margin-bottom:10px;line-height:1.1}
-.tac-body{font-size:13px;color:var(--parch);line-height:1.65}
+.tac-body{font-size:15px;color:var(--parch);line-height:1.65}
 .tac-caps{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .tac-cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border:1px solid rgba(255,255,255,0.2);color:var(--cream);font-weight:700}
 @media(max-width:900px){
@@ -535,30 +535,29 @@ section{padding:80px 48px}.inner{max-width:1160px;margin:0 auto}
 .dash-hero{padding:96px 48px 56px;max-width:1160px;margin:0 auto;text-align:center}
 .dash-hero h1{font-size:clamp(38px,6vw,64px)}
 .dash-hero p{max-width:640px;margin:18px auto 28px;font-size:15px;color:var(--parch)}
-.dash-section{padding:64px 48px;max-width:1160px;margin:0 auto;border-bottom:1px solid var(--border)}
-.dash-section h2{margin-bottom:32px}
+.dash-section{width:var(--kig-content-width);padding:var(--kig-section-pad) 0;margin:0 auto;border-bottom:1px solid var(--border)}
+.dash-section h2,#monitor .headline{font-size:var(--kig-section-head);line-height:1.04;margin-bottom:16px}
 .dash-intro,.dash-example-note p{max-width:68ch;color:var(--dust);line-height:1.7;margin:0 0 20px}.dash-example-note{padding:20px 0 0}.dash-example-note h3{margin:0 0 8px;color:var(--cream);font-size:18px}
 .dash-mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
 .dash-mod{background:var(--gr);padding:24px}
 .dash-mod-icon{margin-bottom:14px}
 .dash-mod-name{font-family:var(--cond);font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--cream);margin-bottom:8px;line-height:1.2}
-.dash-mod-desc{font-size:12.5px;color:var(--parch);line-height:1.6}
+.dash-mod-desc{font-size:15px;color:var(--parch);line-height:1.65}
 .dash-aud-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border)}
 .dash-aud{background:var(--gr);padding:26px}
 .dash-aud-name{font-family:var(--cond);font-size:19px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--cream);margin-bottom:14px}
 .dash-aud-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.dash-aud-list li{font-size:12.5px;color:var(--dust);padding-left:14px;position:relative}
+.dash-aud-list li{font-size:15px;color:var(--dust);padding-left:18px;position:relative}
 .dash-aud-list li::before{content:"→";position:absolute;left:0;color:var(--crim-lt,#CE5368)}
 .dash-process{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:8px}
 .dash-process-step{background:var(--gr);padding:28px}
 .dash-process-step span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--crim-lt,#CE5368);text-transform:uppercase}
 .dash-process-step strong{display:block;font-family:var(--cond);font-size:22px;font-weight:800;text-transform:uppercase;color:var(--cream);margin:8px 0}
-.dash-process-step p{font-size:13px;color:var(--parch);line-height:1.65}
+.dash-process-step p{font-size:15px;color:var(--parch);line-height:1.65}
 .dash-cta-row{padding:56px 48px;text-align:center}
-@media(max-width:900px){.dash-mod-grid,.dash-aud-grid,.dash-process{grid-template-columns:1fr}}
-@media(min-width:901px) and (max-width:1100px){.dash-mod-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){.dash-mod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.dash-mod-grid,.dash-aud-grid,.dash-process{grid-template-columns:1fr}.dash-mod,.dash-aud,.dash-process-step{padding:18px}}
 /* Sept 25 revision: texture treatment to match pillar pages */
-body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px);background-size:100% 80px}
 .dash-hero{position:relative;overflow:hidden}
 .dash-hero::before{content:'';position:absolute;inset:0;background:url('/images/hero-bg.jpeg') center 35%/cover no-repeat;opacity:.24;z-index:0;pointer-events:none}
 .dash-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,26,0.88) 0%,rgba(26,26,26,0.97) 100%);z-index:0;pointer-events:none}
@@ -589,15 +588,16 @@ body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
 <nav class="kig-site-nav" aria-label="Main navigation"><a href="/" aria-label="Kronus Intelligence Group home"><img src="/images/kig-logo-horizontal.png" alt="Kronus Intelligence Group"></a><div class="kig-site-links"><div class="kig-nav-drop"><button type="button" class="kig-nav-drop-btn" aria-expanded="false" aria-haspopup="true">Services</button><div class="kig-nav-drop-menu" role="menu"><a role="menuitem" href="/counterparty-deal-intelligence">Due Diligence &amp; Investigations</a><a role="menuitem" href="/principal-protective-intelligence">Principal &amp; Executive Protective Intelligence</a><a role="menuitem" href="/institutional-threat-intelligence">Institutional &amp; Infrastructure Threat Intelligence</a><a role="menuitem" href="/narrative-threat-intelligence">Narrative &amp; Reputational Threat Intelligence</a><a role="menuitem" href="/#services">All Services</a></div></div><a href="/dashboards">Dashboards</a><a href="/about">About</a><a href="/insights/">Insights</a><a href="/contact">Contact</a></div><a href="/request-proposal" data-proposal-link class="kig-nav-cta">Request a Proposal →</a><button type="button" class="kig-menu-toggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></nav>
 <main>
 <div class="dash-hero">
-<div class="eyebrow" style="justify-content:center;display:flex;">Dashboards</div>
+<div class="eyebrow">Dashboards</div>
 <h1>CUSTOM INTELLIGENCE<br><em>DASHBOARDS.</em></h1>
 <p>KIG connects the systems you already use so your team can see what happened, where it happened, and what needs attention. We build the dashboard around your sites, data, and decisions.</p>
 <a href="/request-proposal?inquiry=dashboard" data-proposal-link data-inquiry="dashboard" class="btn-primary">Scope a Dashboard →</a>
+<a href="#monitor" class="kig-text-action dash-sample-link">See an illustrative dashboard <span aria-hidden="true">↓</span></a>
 </div>
 
 <section class="dash-section" id="capabilities">
-<h2 class="headline">WHAT WE <em>CONNECT.</em></h2>
-<p class="dash-intro">We scope connections, access, alert rules, and review coverage before we build. Live views depend on the authorized feeds and equipment available to you.</p>
+<h2 class="headline">WHAT YOUR TEAM <em>CAN DO.</em></h2>
+<p class="dash-intro">Scope the feeds, access, alert rules, and review coverage before we build. What your team can see live depends on the approved equipment and data available.</p>
 <div class="dash-mod-grid">
 <article class="dash-mod"><h3 class="dash-mod-name">One map for your operation</h3><p class="dash-mod-desc">See sites, assets, incidents, and threat reports in context. Put authorized video and sensor alerts next to the map so your team can check what happened.</p></article>
 <article class="dash-mod"><h3 class="dash-mod-name">Cameras, sensors, and tracking</h3><p class="dash-mod-desc">Connect compatible cameras, location devices, drone feeds, radio-frequency sensors, and dispatch data. See when a device last reported and review movement history.</p></article>
@@ -628,16 +628,16 @@ body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
 </section>
 
 <!-- KIG GLOBAL MONITOR SECTION -->
-<section id="monitor" style="background:#1A1A1A;padding:80px 48px;border-bottom:1px solid rgba(255,255,255,0.06);position:relative;"><div style="position:absolute;inset:0;background:url('/images/hero-bg.jpeg') center/cover no-repeat;opacity:0.03;pointer-events:none;z-index:0;"></div>
-<div style="max-width:1160px;margin:0 auto;position:relative;z-index:1;">
-
+<section id="monitor" class="dash-section" aria-labelledby="dash-sample-title">
+<div>
   <!-- Section Header -->
   <div class="reveal" style="margin-bottom:24px;">
     <div class="eyebrow" style="font-weight:700;">Sample Operating Picture</div>
-    <h2 class="headline" style="margin-bottom:10px;">A SAMPLE<br><em>KIG DASHBOARD.</em></h2>
+    <h2 class="headline" id="dash-sample-title">FROM ALERT <em>TO DECISION.</em></h2>
     <p style="font-size:14px;color:#C8D8E4;max-width:560px;line-height:1.7;margin-bottom:12px;">These mockups show how a team can see where an alert happened and check the related footage. They show no live feeds, client data, or current assessments.</p>
   </div>
 
+  <div class="dash-example-note"><p>Say a site sensor flags an event after hours. An operator can open the location on the map, check nearby footage, and document what the evidence shows before deciding whether to escalate.</p></div>
   <div class="demo-controls" style="margin:20px 0"><button id="terminal-pause" type="button" aria-pressed="false">Pause animation</button><span style="font:11px/1.8 var(--mono);color:var(--dust)">ILLUSTRATIVE MOCKUPS / NO LIVE FEEDS</span></div>
 <div class="capture-showcase">
 <div class="capture-heading"><span>KIG / MONITORING ENVIRONMENT</span><p>Illustrative views of the monitoring environments KIG builds and operates.</p></div>
@@ -716,7 +716,6 @@ body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
 })();
 </script>
 </div>
-  <div class="dash-example-note"><h3>From alert to decision</h3><p>Say a site sensor flags an event after hours. An operator can open the location on the map, check nearby footage, and document what the evidence shows before deciding whether to escalate.</p></div>
 </div>
 </section>
 <!-- END KIG MONITOR SECTION -->
