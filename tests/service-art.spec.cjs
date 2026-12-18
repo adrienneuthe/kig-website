@@ -35,7 +35,7 @@ for (const [name,engine,width,height] of [
         assert.ok(!art[0].includes('hero-bg'));
         const image = art[0].match(/url\("(.*)"\)/)[1];
         assert.equal((await page.request.get(image)).status(),200);
-        assert.equal(await page.locator('#work h3').count(),4);
+        assert.equal(await page.locator('#work h3').count(),5);
         assert.equal(await page.locator('#deliverables h3').count(),3);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
         if (gallery && width !== 320) {
