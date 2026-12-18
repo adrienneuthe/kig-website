@@ -32,7 +32,6 @@
     var box = document.createElement('details');
     box.id = 'visitor-tracking-preferences';
     box.className = 'visitor-tracking-preferences';
-    box.open = !preference() && !blocked();
     box.innerHTML = '<summary>Visitor tracking preferences</summary>' +
       '<p>Allow ActiveCampaign to measure your visits and recognize returning contacts? This is optional and does not subscribe you to email. <a href="/privacy">Privacy policy</a>.</p>' +
       '<p class="visitor-tracking-status" aria-live="polite"></p>' +
@@ -70,7 +69,7 @@
       prompt.className = 'visitor-tracking-prompt';
       prompt.setAttribute('aria-label', 'Optional visitor tracking');
       prompt.innerHTML = '<strong>Optional visitor tracking</strong>' +
-        '<p>Allow ActiveCampaign to measure visits and recognize returning contacts? Tracking is off by default. No email signup. <a href="/privacy">Privacy policy</a>.</p>' +
+        '<p>Allow ActiveCampaign to measure visits and recognize returning contacts? Off by default. <a href="/privacy">Privacy policy</a>.</p>' +
         '<div><button type="button" data-tracking="allow">Allow</button><button type="button" data-tracking="decline">Decline</button></div>';
       prompt.addEventListener('click', choose);
       document.body.appendChild(prompt);

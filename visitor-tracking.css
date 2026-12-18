@@ -24,3 +24,13 @@
   body:has(.visitor-tracking-prompt) #kig-sticky-bar { visibility: hidden; }
   body:has(.visitor-tracking-prompt) .visitor-tracking-preferences { padding-bottom: 190px; }
 }
+
+.visitor-tracking-preferences { border-top-color: #3d3d3d; padding: 0; margin-top: 8px; background: transparent; }
+.visitor-tracking-preferences[open] { padding-bottom: 12px; }
+.visitor-tracking-prompt { border-color: #8fa8bc; }
+.visitor-tracking-prompt p { margin: 4px 0 10px; }
+@media (max-width: 700px) {
+  body:has(.visitor-tracking-prompt) .visitor-tracking-preferences:not([open]) { padding-bottom: 0; }
+  body:has(.visitor-tracking-prompt) .visitor-tracking-preferences[open] { padding-bottom: 164px; }
+  .visitor-tracking-prompt { font-size: 13px; line-height: 1.45; }
+}
