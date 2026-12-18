@@ -34,6 +34,7 @@ for (const [engine, width, name] of [[chromium, 1440, 'desktop'], [webkit, 390, 
       await page.getByRole('link', { name: /scope a dashboard/i }).click();
       await page.waitForURL('**/request-proposal?inquiry=*');
       assert.equal(new URL(page.url()).searchParams.get('inquiry'), 'Custom Dashboard');
+      await page.waitForFunction(() => document.querySelector('select[name="inquiry_type"]')?.value === 'Custom Dashboard');
       assert.equal(await page.locator('select[name="inquiry_type"]').inputValue(), 'Custom Dashboard');
     } finally { await browser.close(); }
   });

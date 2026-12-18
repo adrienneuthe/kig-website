@@ -46,6 +46,7 @@ for (const [name,engine,width,height] of [
         await page.getByRole('link',{name:'What you get',exact:true}).click();
         assert.equal(new URL(page.url()).hash,'#deliverables');
         await page.locator('.kig-service-hero a.kig-service-action').click();
+        await page.waitForFunction(value => document.querySelector('#kig-contact-form [name=inquiry_type]')?.value === value, expected);
         assert.equal(await page.locator('#kig-contact-form [name=inquiry_type]').inputValue(),expected);
       }
       for (const [i,path] of templates.entries()) {
