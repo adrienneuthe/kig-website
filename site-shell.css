@@ -82,16 +82,6 @@ body:not(:has(.hero-bg)) > .hero::before {
 .insights-page .kig-intake-heading {
   padding: clamp(16px, 3vw, 32px) clamp(12px, 3vw, 32px);
 }
-.kig-diligence-entry {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #e8f0f8;
-  font: 600 .875rem/1.4 var(--type-copy, sans-serif);
-  text-decoration: underline;
-  text-underline-offset: .23em;
-}
-.kig-diligence-entry:hover { color: #e5788a; }
 
 /* Same official marks and text; compress the two legacy inline-sized badges. */
 .kig-footer .kig-csi,

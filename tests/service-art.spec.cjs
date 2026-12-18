@@ -53,6 +53,13 @@ for (const [name,engine,width,height] of [
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),`overflow at ${path}`);
         assert.equal(await page.locator('.kig-service-hero').count(),0);
         assert.equal(await page.locator('.kig-nav-drop-menu a').first().getAttribute('href'),'/counterparty-deal-intelligence');
+        if (path === '/') {
+          const actions = page.locator('.hero-actions a');
+          assert.equal(await actions.count(),1);
+          assert.equal(await page.locator('body > .hero a').count(),1);
+          assert.match(await actions.innerText(), /Request a Proposal/i);
+          assert.equal(await page.getByText('Start with a few lines. No account or booking required.',{exact:true}).count(),0);
+        }
         if (path !== '/404') {
           const marks=await page.locator('.kig-footer .kig-press img').evaluateAll(xs=>xs.map(x=>[x.getBoundingClientRect().width,x.getBoundingClientRect().height]));
           assert.equal(marks.length,4);
