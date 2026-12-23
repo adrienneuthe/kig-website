@@ -56,12 +56,12 @@ html :is(.cta-block, .specialist-capability-card, .svc-desc) > a,
 html :is(.archive-tools, .sub-card) label,
 html :is(.sub-card, .article-newsletter) button,
 html .insights-filters .insights-filter-chip,
-html :is(.kig-csi, .kig-ann) > span,
+html .kig-csi > span,
 html .article-newsletter form + p {
   font-size: var(--type-caption);
 }
 /* These two templates set their fine print inline; the minimum wins without changing structure. */
-html :is(.kig-csi, .kig-ann) > span,
+html .kig-csi > span,
 html .article-newsletter :is(button, form + p),
 html .kig-further-reading > p { font-size: var(--type-caption) !important; }
 html :is(.svc-desc, .rel-desc) { font-size: 13px; line-height: 1.6; }

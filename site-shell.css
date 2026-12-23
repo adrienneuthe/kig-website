@@ -83,13 +83,10 @@ body:not(:has(.hero-bg)) > .hero::before {
   padding: clamp(16px, 3vw, 32px) clamp(12px, 3vw, 32px);
 }
 
-/* Same official marks and text; compress the two legacy inline-sized badges. */
-.kig-footer .kig-csi,
-.kig-footer .kig-ann { gap: 8px !important; margin-top: 7px !important; }
-.kig-footer .kig-csi img,
-.kig-footer .kig-ann img { width: 34px !important; height: 24px !important; }
-.kig-footer .kig-csi span,
-.kig-footer .kig-ann span {
+/* Compress the legacy inline-sized CSI membership badge. */
+.kig-footer .kig-csi { gap: 8px !important; margin-top: 7px !important; }
+.kig-footer .kig-csi img { width: 34px !important; height: 24px !important; }
+.kig-footer .kig-csi span {
   font: 12px/1.35 var(--type-copy, sans-serif) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
@@ -338,7 +335,7 @@ body > .hero:has(.hero-l) .hero-ov {
 .kig-footer .kig-social-links { margin-left: 0; gap: 0; }
 .kig-footer .kig-social-icon { width: 44px; height: 44px; }
 .kig-footer .kig-footer-note { text-align: left; margin-top: 12px; }
-.kig-footer .kig-csi img,.kig-footer .kig-ann img { display: block; }
+.kig-footer .kig-csi img { display: block; }
 .kig-footer .kig-press { gap: 0 14px; margin-top: 8px; padding-top: 8px; }
 @media (max-width: 640px) {
   .home-service-grid { grid-template-columns: 1fr; }
