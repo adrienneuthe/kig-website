@@ -64,7 +64,7 @@ for (const [name,engine,width,height] of [
           await page.locator('.kig-service-hero').screenshot({path:`${gallery}/${width}-${photo}.png`});
           if (photo === 'due-diligence') await page.locator('footer').screenshot({path:`${gallery}/${width}-footer.png`});
         }
-        await page.getByRole('link',{name:'What you get',exact:true}).click();
+        await page.getByRole('link',{name:'Deliverables',exact:true}).click();
         assert.equal(new URL(page.url()).hash,'#deliverables');
         await page.locator('.kig-service-hero a.kig-service-action').click();
         await page.waitForFunction(value => document.querySelector('#kig-contact-form [name=inquiry_type]')?.value === value, expected);
