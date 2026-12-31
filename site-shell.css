@@ -44,6 +44,8 @@ body{background:#1a1a1a;color:#e8f0f8;font-family:var(--type-copy)}
   --kig-hero-map: url('/images/hero-bg.webp');
   --kig-hero-grid: linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px),
                    linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px);
+  --kig-hero-rules: linear-gradient(rgb(255 255 255 / .03) 1px, transparent 1px);
+  --kig-hero-scrim: linear-gradient(90deg, rgb(26 26 26 / .97), rgb(26 26 26 / .87) 43%, rgb(26 26 26 / .58));
   --kig-hero-grid-mask: linear-gradient(to bottom right, transparent 0%, black 30%, black 70%, transparent 100%);
 }
 @media (max-width: 768px) {
@@ -133,7 +135,7 @@ body:not(.insights-page) > .hero:not(:has(.hero-l)) h1 {
   text-wrap: pretty;
 }
 body > .hero:has(.hero-l) .hero-ov {
-  background: linear-gradient(90deg, rgb(26 26 26 / .97), rgb(26 26 26 / .87) 43%, rgb(26 26 26 / .58));
+  background: var(--kig-hero-scrim);
 }
 .kig-footer .kig-press {
   gap: 8px clamp(12px,2vw,24px);
@@ -154,10 +156,10 @@ body > .hero:has(.hero-l) .hero-ov {
 
 /* A service photo is the hero itself. The same photo and grid recur only in
    that service's scenario panel; no homepage map is requested on these pages. */
-.kig-service--due-diligence { --kig-service-photo: url('/images/kig-service-due-diligence-1200.webp'); --kig-service-focus: 59% 52%; }
-.kig-service--executive-protection { --kig-service-photo: url('/images/kig-service-executive-protection-1200.webp'); --kig-service-focus: 68% 54%; }
-.kig-service--infrastructure { --kig-service-photo: url('/images/kig-service-infrastructure-1200.webp'); --kig-service-focus: 65% 52%; }
-.kig-service--narrative { --kig-service-photo: url('/images/kig-service-narrative-1200.webp'); --kig-service-focus: 71% 53%; }
+.kig-service--due-diligence { --kig-service-photo: url('/images/kig-service-due-diligence-signal-1200.webp'); --kig-service-focus: 59% 52%; }
+.kig-service--executive-protection { --kig-service-photo: url('/images/kig-service-executive-protection-signal-1200.webp'); --kig-service-focus: 68% 54%; }
+.kig-service--infrastructure { --kig-service-photo: url('/images/kig-service-infrastructure-signal-1200.webp'); --kig-service-focus: 65% 52%; }
+.kig-service--narrative { --kig-service-photo: url('/images/kig-service-narrative-signal-1200.webp'); --kig-service-focus: 71% 53%; }
 .kig-service { --kig-service-width: 1100px; --kig-service-gutter: clamp(20px,5vw,48px); }
 .kig-service-wrap { width: min(var(--kig-service-width), calc(100% - var(--kig-service-gutter) * 2)); margin-inline: auto; }
 .kig-service :is(.kig-service-hero,.kig-service-example) {
@@ -174,18 +176,22 @@ body > .hero:has(.hero-l) .hero-ov {
   inset: 0;
   z-index: -2;
   background: var(--kig-service-photo) var(--kig-service-focus)/cover no-repeat;
-  filter: saturate(.36) contrast(1.07) brightness(.87);
+  /* The asset is graded to a common charcoal/steel range before compositing. */
 }
 .kig-service :is(.kig-service-hero,.kig-service-example)::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: var(--kig-hero-grid), linear-gradient(90deg,#1a1a1a 0%,rgb(26 26 26 / .95) 38%,rgb(26 26 26 / .72) 63%,rgb(36 55 70 / .28) 100%);
-  background-size: 80px 80px,80px 80px,cover;
+  background: var(--kig-hero-rules) 0 0/100% 80px, var(--kig-hero-scrim);
+  pointer-events: none;
 }
-.kig-service .kig-service-example::after {
-  background-image: var(--kig-hero-grid), linear-gradient(90deg,#1a1a1a 12%,rgb(26 26 26 / .92) 50%,rgb(36 55 70 / .49));
+.kig-service-art-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kig-hero-grid) 0 0/80px 80px;
+  mask-image: var(--kig-hero-grid-mask);
 }
 .kig-service h1 {
   max-width: 18ch;
@@ -271,13 +277,10 @@ body > .hero:has(.hero-l) .hero-ov {
   body > nav.kig-site-nav .kig-menu-toggle { margin-left: 0; min-width: 44px; min-height: 44px; }
   .kig-footer .kig-press > span { width: 100%; text-align: left; }
   .kig-footer .kig-footer-links { gap: 0 13px; }
-  .kig-service--due-diligence { --kig-service-photo: url('/images/kig-service-due-diligence-640.webp'); }
-  .kig-service--executive-protection { --kig-service-photo: url('/images/kig-service-executive-protection-640.webp'); }
-  .kig-service--infrastructure { --kig-service-photo: url('/images/kig-service-infrastructure-640.webp'); }
-  .kig-service--narrative { --kig-service-photo: url('/images/kig-service-narrative-640.webp'); }
-  .kig-service :is(.kig-service-hero,.kig-service-example)::after {
-    background-image: var(--kig-hero-grid),linear-gradient(90deg,rgb(26 26 26 / .94),rgb(26 26 26 / .73));
-  }
+  .kig-service--due-diligence { --kig-service-photo: url('/images/kig-service-due-diligence-signal-640.webp'); }
+  .kig-service--executive-protection { --kig-service-photo: url('/images/kig-service-executive-protection-signal-640.webp'); }
+  .kig-service--infrastructure { --kig-service-photo: url('/images/kig-service-infrastructure-signal-640.webp'); }
+  .kig-service--narrative { --kig-service-photo: url('/images/kig-service-narrative-signal-640.webp'); }
   .kig-service #work,.kig-output-grid,.kig-service-close { grid-template-columns: 1fr; }
   .kig-service #work { gap: 14px; }
   .kig-service h1 { font-size: clamp(34px,9vw,54px); }
