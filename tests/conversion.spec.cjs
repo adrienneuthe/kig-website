@@ -52,6 +52,41 @@ test('Contact and homepage accept name, organization, email and message with Gen
  const f=p.locator('#kig-contact-form');assert.equal(await f.locator(':required').count(),4);await fill(f);await f.locator('[type=submit]').click();await p.locator('.form-done').waitFor();assert.match(posted,/General Inquiry/);await p.close();
  }
 });
+test('Systems use cases lead to a tagged inquiry without requiring a proposal', async()=>{
+ for (const width of [320,390,768,1440]) {
+  const p=await page('/', width);
+  try {
+   const choice=p.getByRole('button',{name:'Decline',exact:true});
+   if (await choice.isVisible()) await choice.click();
+   const section=p.locator('#monitor');
+   assert.ok(await section.getByRole('heading',{name:'Illustrative use cases'}).isVisible());
+   assert.equal(await section.getByRole('article').count(),3);
+   assert.doesNotMatch(await section.innerText(),/white.label|quantum|hexlitix/i);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+   const cta=section.getByRole('link',{name:'Discuss a systems requirement'});
+   assert.ok((await cta.boundingBox()).height>=44);
+   await cta.click();
+   const target=new URL(p.url());
+   assert.equal(target.pathname,'/contact');
+   assert.match(target.searchParams.get('inquiry') || '', /^(dashboard|Custom Dashboard)$/);
+   await p.waitForFunction(()=>document.querySelector('#kig-contact-form [name=inquiry_type]')?.value === 'Custom Dashboard');
+   const form=p.locator('#kig-contact-form');
+   let posted;
+   await p.route('https://formspree.io/f/mykbaegd',async r=>{
+    const request=r.request();
+    const headers={'Content-Type':request.headers()['content-type']};
+    posted=await new Response(request.postDataBuffer(),{headers}).formData();
+    return r.fulfill({json:{ok:true}});
+   });
+   await fill(form);
+   await form.locator('[name=message]').fill('Fixture: our site alerts and footage are in separate systems.');
+   await form.locator('[type=submit]').click();
+   await p.locator('.form-done').waitFor();
+   assert.equal(posted.get('inquiry_type'),'Custom Dashboard');
+   assert.match(posted.get('message'),/site alerts and footage/);
+  } finally { await p.close(); }
+ }
+});
 test('Pillar context propagates to proposal, message form and quick inquiry',async()=>{
  const p=await page('/principal-protective-intelligence');const href=await p.locator('.kig-nav-cta').getAttribute('href');assert.equal(new URL(href,base).searchParams.get('inquiry'),expected);
  const f=p.locator('#kig-bf-form');assert.equal(await f.locator('[name=inquiry_type]').inputValue(),expected);
