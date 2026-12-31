@@ -66,9 +66,11 @@ test('Systems use cases lead to a tagged inquiry without requiring a proposal', 
    const cta=section.getByRole('link',{name:'Describe your systems problem'});
    assert.ok((await cta.boundingBox()).height>=44);
    await cta.click();
-   assert.equal(new URL(p.url()).pathname,'/contact');
+   const target=new URL(p.url());
+   assert.equal(target.pathname,'/contact');
+   assert.match(target.searchParams.get('inquiry') || '', /^(dashboard|Custom Dashboard)$/);
+   await p.waitForFunction(()=>document.querySelector('#kig-contact-form [name=inquiry_type]')?.value === 'Custom Dashboard');
    const form=p.locator('#kig-contact-form');
-   assert.equal(await form.locator('[name=inquiry_type]').inputValue(),'Custom Dashboard');
    let posted;
    await p.route('https://formspree.io/f/mykbaegd',async r=>{
     const request=r.request();
