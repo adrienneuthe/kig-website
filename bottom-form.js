@@ -7,21 +7,21 @@
   var page = context ? context.page() : (mount.getAttribute('data-page') || location.pathname);
   var options = ['Principal & Executive Protective Intelligence', 'Institutional & Infrastructure Threat Intelligence', 'Counterparty & Deal-Level Intelligence', 'Narrative & Reputational Threat Intelligence', 'Electoral Integrity Intelligence', 'Custom Dashboard', 'Executive Training', 'Tactical / Field Support', 'Sample Briefing Request', '15-Minute Confidential Call', 'General Inquiry'];
   var prompts = {
-    'Counterparty & Deal-Level Intelligence': 'What needs checking before you sign, invest or hire?',
-    'Principal & Executive Protective Intelligence': 'What changed, and when does your team need to act?',
-    'Institutional & Infrastructure Threat Intelligence': 'What incident, loss or blind spot does your team need to investigate?',
-    'Narrative & Reputational Threat Intelligence': 'What claim or impersonation are you seeing, and what’s at stake?',
-    'Custom Dashboard': 'What does your team need to see, and where is that information today?'
+    'Counterparty & Deal-Level Intelligence': 'Describe the counterparty or transaction risk at a high level, and note the decision deadline.',
+    'Principal & Executive Protective Intelligence': 'Describe the exposure and the decision deadline.',
+    'Institutional & Infrastructure Threat Intelligence': 'Describe the incident, suspected loss or gap in monitoring.',
+    'Narrative & Reputational Threat Intelligence': 'Summarize the suspected impersonation or claim and the decision it affects.',
+    'Custom Dashboard': 'Name the operational decision and the systems or records involved, without sharing access details.'
   };
-  var prompt = prompts[inquiry] || 'What happened, what do you need to decide, and when?';
+  var prompt = prompts[inquiry] || 'Describe the objective, the decision it supports and the timing.';
   function escape(text) { return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   mount.className = 'kig-bf kig-conversion';
-  mount.innerHTML = '<h2>TELL US WHAT <em>YOU NEED.</em></h2>' +
-    '<p class="kig-bf-sub">' + escape(prompt) + ' A few lines will help us work out what to check or build. Leave sensitive details out of this first note.</p>' +
+  mount.innerHTML = '<h2>DISCUSS AN <em>ENGAGEMENT.</em></h2>' +
+    '<p class="kig-bf-sub">' + escape(prompt) + ' Do not include sensitive personal or operational details in this form.</p>' +
     '<form class="kig-bf-form" id="kig-bf-form" action="https://formspree.io/f/mykbaegd" method="POST">' +
     '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
     '<label>Email (required)<input type="email" name="email" autocomplete="email" required></label>' +
-    '<label>What do you need? (required)<textarea name="message" placeholder="Describe the situation in your own words." required></textarea></label>' +
+    '<label>What is the objective? (required)<textarea name="message" placeholder="Summarize the requirement." required></textarea></label>' +
     '<div class="kig-bf-row"><label>Name (required)<input name="name" autocomplete="name" required></label><label>Organization (required)<input name="organization" autocomplete="organization" required></label></div>' +
     '<label>Type of inquiry (optional)<select name="inquiry_type">' + options.map(function (item) { return '<option value="' + escape(item) + '"' + (inquiry === item ? ' selected' : '') + '>' + escape(item === 'General Inquiry' ? 'Not sure yet / General Inquiry' : item) + '</option>'; }).join('') + '</select></label>' +
     '<button type="submit">Send Message &rarr;</button><p class="kig-bf-note" role="status"></p>' +

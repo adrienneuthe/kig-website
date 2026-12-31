@@ -63,7 +63,7 @@ test('Systems use cases lead to a tagged inquiry without requiring a proposal', 
    assert.equal(await section.getByRole('article').count(),3);
    assert.doesNotMatch(await section.innerText(),/white.label|quantum|hexlitix/i);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
-   const cta=section.getByRole('link',{name:'Describe your systems problem'});
+   const cta=section.getByRole('link',{name:'Discuss a systems requirement'});
    assert.ok((await cta.boundingBox()).height>=44);
    await cta.click();
    const target=new URL(p.url());
