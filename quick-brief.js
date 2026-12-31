@@ -1,4 +1,4 @@
-/* KIG quick brief widget — injects a 3-field project intake on every page.
+/* KIG quick brief widget — injects a short project intake on every page.
    Posts to the same Formspree endpoint as the full contact form. */
 (function () {
   var ENDPOINT = 'https://formspree.io/f/mykbaegd';
@@ -19,16 +19,16 @@
       '<div id="qb-hdr"><span>KIG // Direct Inquiry</span>' +
       '<button id="qb-close" type="button" aria-label="Close">&#x2715;</button></div>' +
       '<div id="qb-body">' +
-      '<p class="qb-lede">Name, organization, email and message required. A member of our team responds personally within 24 hours.</p>' +
+      '<p class="qb-lede">Tell us what’s happening and what you need to decide. Leave sensitive details for a direct conversation.</p>' +
       '<form id="qb-form">' +
       '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
       '<label>Name (required)<input type="text" name="name" autocomplete="name" required></label>' +
       '<label>Organization (required)<input type="text" name="organization" autocomplete="organization" required></label>' +
       '<label>Email (required)<input type="email" name="email" autocomplete="email" required></label>' +
-      '<label>What do you need? (required)<textarea name="need" placeholder="A few lines are enough. Keep sensitive details for a direct conversation." required></textarea></label>' +
+      '<label>What do you need? (required)<textarea name="need" placeholder="Describe the situation in a few lines." required></textarea></label>' +
       '<button type="submit">Send &rarr;</button>' +
       '<p id="qb-note">Prefer email? <a href="mailto:project@kronusintelligencegroup.com">project@kronusintelligencegroup.com</a></p>' +
-      '<p id="qb-privacy">Confidential. See our <a href="/privacy">Privacy Policy</a>.</p>' +
+      '<p id="qb-privacy">How we use your information: <a href="/privacy">Privacy Policy</a>.</p>' +
       '</form></div>' +
       '<div id="qb-done"><h4>Received.</h4><p>Someone on our team will respond personally within 24 hours.</p></div>';
 

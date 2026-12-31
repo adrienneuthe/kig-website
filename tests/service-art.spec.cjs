@@ -23,6 +23,16 @@ for (const [name,engine,width,height] of [
     page.setDefaultTimeout(5000);
     try {
       const gallery = process.env.KIG_SHOTS;
+      await page.goto(base+'/', {waitUntil:'domcontentloaded'});
+      const homeArt = await page.locator('body > .hero').evaluate(el => ({
+        grid: getComputedStyle(el, '::before').backgroundImage,
+        mask: getComputedStyle(el, '::before').maskImage,
+        rules: getComputedStyle(el.querySelector('.hero-rules')).backgroundImage,
+        scrim: getComputedStyle(el.querySelector('.hero-ov')).backgroundImage,
+      }));
+      assert.equal(homeArt.grid.split('linear-gradient').length,3);
+      assert.notEqual(homeArt.mask,'none');
+      assert.notEqual(homeArt.scrim,'none');
       for (const [route,photo,expected] of services) {
         const url = `${base}/${route}`;
         assert.equal((await page.goto(url,{waitUntil:'domcontentloaded'})).status(),200);
@@ -30,8 +40,19 @@ for (const [name,engine,width,height] of [
         if (await dismiss.isVisible()) await dismiss.click();
         const art = await page.locator('.kig-service-hero, .kig-service-example').evaluateAll(els=>els.map(el=>getComputedStyle(el,'::before').backgroundImage));
         assert.equal(art.length,2);
+        const treatments = await page.locator('.kig-service-hero, .kig-service-example').evaluateAll(els => els.map(el => {
+          const grid = getComputedStyle(el.querySelector('.kig-service-art-grid'));
+          const overlay = getComputedStyle(el, '::after');
+          return {grid:grid.backgroundImage, mask:grid.maskImage, overlay:overlay.backgroundImage, size:grid.backgroundSize};
+        }));
+        for (const treatment of treatments) {
+          assert.equal(treatment.grid, homeArt.grid);
+          assert.equal(treatment.mask, homeArt.mask);
+          assert.match(treatment.size,/80px 80px/);
+          assert.equal(treatment.overlay, `${homeArt.rules}, ${homeArt.scrim}`);
+        }
         assert.equal(art[0],art[1]);
-        assert.match(art[0],new RegExp(`kig-service-${photo}-${width<=700?640:1200}\\.webp`));
+        assert.match(art[0],new RegExp(`kig-service-${photo}-signal-${width<=700?640:1200}\\.webp`));
         assert.ok(!art[0].includes('hero-bg'));
         const image = art[0].match(/url\("(.*)"\)/)[1];
         assert.equal((await page.request.get(image)).status(),200);
